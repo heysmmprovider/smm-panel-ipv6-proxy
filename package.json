@@ -1,12 +1,17 @@
 {
   "name": "smm-panel-ipv6-proxy",
-  "version": "1.0.0",
-  "description": "Dynamic IPv6 proxy server with subnet selection. Rotate IPs for social media marketing, SMM panels, and automation tools. By HeySMMReseller.com",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "IPv6 exit-proxy fleet: a master gateway plus per-server connectors that advertise their own IPv6 blocks. Runs as either role from one package.",
+  "main": "bin/master.js",
+  "private": true,
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start:master": "node bin/master.js",
+    "start:slave": "node bin/slave.js",
+    "dev:master": "nodemon bin/master.js",
+    "dev:slave": "nodemon bin/slave.js",
+    "test": "node --test",
+    "check": "node scripts/check-syntax.js",
+    "doctor": "node bin/doctor.js"
   },
   "keywords": [
     "ipv6",
@@ -22,7 +27,15 @@
     "http-proxy",
     "https-proxy",
     "rotating-proxy",
-    "heysmmreseller"
+    "heysmmreseller",
+    "master-proxy",
+    "load-balancer",
+    "social-media-proxy",
+    "instagram-proxy",
+    "tiktok-proxy",
+    "proxy-gateway",
+    "smm-provider",
+    "ipv6-tunneling"
   ],
   "author": "HeySMMProvider <contact@heysmmreseller.com> (https://heysmmreseller.com)",
   "license": "MIT",
@@ -35,17 +48,13 @@
   },
   "homepage": "https://github.com/heysmmprovider/smm-panel-ipv6-proxy#readme",
   "engines": {
-    "node": ">=14.0.0"
+    "node": ">=20"
   },
   "dependencies": {
-    "crypto": "^1.0.1",
     "dotenv": "^16.3.2",
-    "express": "^4.18.2",
     "http-string-parser": "^0.0.6",
-    "lodash": "^4.17.21",
-    "net": "^1.0.2",
     "socket.io": "^4.7.4",
-    "url": "^0.11.3"
+    "socket.io-client": "^4.7.4"
   },
   "devDependencies": {
     "nodemon": "^3.0.1"

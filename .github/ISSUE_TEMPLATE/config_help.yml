@@ -1,0 +1,42 @@
+name: Configuration help
+description: You need help setting the proxy up
+title: "[help] "
+body:
+  - type: dropdown
+    id: role
+    attributes:
+      label: Role
+      description: Which component are you configuring?
+      options:
+        - master
+        - slave
+        - both / not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: ipv6-mode
+    attributes:
+      label: IPV6_MODE
+      description: The value on the slave you are asking about.
+      options:
+        - auto
+        - list
+        - count
+        - not applicable
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: npm run doctor output
+      description: Output of `npm run doctor --role=master` or `--role=slave`. Secrets are redacted by the command.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: The exact question, and what you already tried.
+    validations:
+      required: true

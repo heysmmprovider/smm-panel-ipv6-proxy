@@ -1,0 +1,26 @@
+[Unit]
+Description=SMM IPv6 Proxy - master gateway
+Documentation=https://github.com/heysmmprovider/smm-panel-ipv6-proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=smmproxy
+Group=smmproxy
+WorkingDirectory=/opt/smm-panel-ipv6-proxy
+EnvironmentFile=/etc/smm-proxy/master.env
+ExecStart=/usr/bin/node /opt/smm-panel-ipv6-proxy/bin/master.js
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=smm-proxy-master
+StateDirectory=smm-proxy
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

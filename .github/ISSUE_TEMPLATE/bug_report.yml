@@ -1,0 +1,61 @@
+name: Bug report
+description: Something does not work as documented
+title: "[bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `npm pkg get version`
+      placeholder: '"2.0.0"'
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Role
+      description: Which component shows the problem?
+      options:
+        - master
+        - slave
+        - both / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: npm run doctor output
+      description: Output of `npm run doctor --role=master` or `--role=slave`, on the affected machine.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: healthz
+    attributes:
+      label: /healthz JSON
+      description: Output of `curl -sS http://127.0.0.1:9090/healthz` on the affected machine.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Configuration with secrets redacted
+      description: The relevant environment variables. Replace `TUNNEL_SECRET` and every password in `PROXY_AUTH_USERS` with `[redacted]`.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected-actual
+    attributes:
+      label: Expected vs actual
+      description: What you expected to happen and what happened instead. Include the exact error response or log lines.
+    validations:
+      required: true
+  - type: checkboxes
+    id: troubleshooting
+    attributes:
+      label: Troubleshooting
+      options:
+        - label: I read docs/TROUBLESHOOTING.md and my problem is not covered there.
+          required: true
